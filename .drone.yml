@@ -125,7 +125,7 @@ steps:
     - master
 
 - name: update_aws_ecs
-  image: golang:1.9
+  image: golang:1.18
   environment:
     AWS_ACCESS_KEY_ID:
       from_secret: AWS_ACCESS_KEY_ID
