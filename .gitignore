@@ -21,3 +21,6 @@ plan_cuentas_mongo_crud
 swagger/**
 !swagger/swagger.json
 !swagger/swagger.yml
+
+git.mod
+git.sum
