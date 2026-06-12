@@ -123,7 +123,7 @@ func (j *NodoRubroController) Post() {
 	json.Unmarshal(j.Ctx.Input.RequestBody, &nodoRubro)
 	defer func() {
 		if r := recover(); r != nil {
-			j.response = DefaultResponse(500, fmt.Errorf(fmt.Sprintf("%s", r)), "insert error!")
+			j.response = DefaultResponse(500, fmt.Errorf("%v", r), "insert error!")
 		}
 		j.Data["json"] = j.response
 		j.ServeJSON()

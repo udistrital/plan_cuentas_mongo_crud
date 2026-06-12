@@ -62,7 +62,7 @@ func GetDocumentoPresupuestalById(id, vigencia, areaFuncional string) (docPresup
 	defer session.Close()
 
 	collectionFixed := DocumentoPresupuestalCollection + "_" + vigencia + "_" + areaFuncional
-	
+
 	c := db.Cursor(session, collectionFixed)
 	err = c.FindId(id).One(&docPresupuestal)
 	return

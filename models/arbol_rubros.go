@@ -109,7 +109,7 @@ func GetNodoRubroReducidoById(id string) (NodoRubroReducido, error) {
 }
 
 /*
- Obtiene un nodo del arbol a partir de su id y su unidad ejecutora
+Obtiene un nodo del arbol a partir de su id y su unidad ejecutora
 */
 func GetNodoRubroByIdAndUE(id, ue string) (NodoRubro, error) {
 	var nodoRubro NodoRubro
@@ -139,7 +139,7 @@ func GetNodoRubroByIdPsql(session *mgo.Session, idPsql string) (NodoRubro, error
 }
 
 /*
- Obtiene un nodo del arbol a partir de su id y su unidad ejecutora
+Obtiene un nodo del arbol a partir de su id y su unidad ejecutora
 */
 func GetNodo(session *mgo.Session, id, ue string) (NodoRubro, error) {
 	c := db.Cursor(session, NodoRubroCollection)

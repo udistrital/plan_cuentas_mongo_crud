@@ -5,10 +5,10 @@ import (
 
 	"github.com/manucorporat/try"
 
-	"github.com/udistrital/plan_cuentas_mongo_crud/db"
 	"github.com/globalsign/mgo"
 	"github.com/globalsign/mgo/bson"
 	"github.com/globalsign/mgo/txn"
+	"github.com/udistrital/plan_cuentas_mongo_crud/db"
 )
 
 const TransactionCollection = "transacciones"
@@ -25,7 +25,6 @@ func RegistrarMovimiento(session *mgo.Session, options []interface{}) (err error
 
 		id := bson.NewObjectId()
 		if err = runner.Run(ops, id, nil); err != nil {
-			fmt.Errorf("%s \n", err.Error())
 			panic(err.Error())
 		}
 	}).Catch(func(e try.E) {

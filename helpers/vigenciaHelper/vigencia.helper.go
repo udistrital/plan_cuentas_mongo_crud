@@ -47,7 +47,7 @@ func AddNew(value int, estado string, areaFuncional string) error {
 	return crudmanager.AddNew(models.VigenciaCollection+areaFuncional, vigenciaStruct)
 }
 
-//Agrega una nueva vigencia con el estado de siguiente, cuando se registra una viencia nueva
+// Agrega una nueva vigencia con el estado de siguiente, cuando se registra una viencia nueva
 func AgregarVigenciaSiguiente(value int, estado string, areaFuncional string) error {
 	nuevaVigencia := models.Vigencia{
 		ID:                            strconv.Itoa(value),
@@ -61,7 +61,7 @@ func AgregarVigenciaSiguiente(value int, estado string, areaFuncional string) er
 	return crudmanager.AddNew(models.VigenciaCollection+areaFuncional, nuevaVigencia)
 }
 
-//CerrarVigencia Cierra la vigencia que se encuentre con el estado actual en la colección
+// CerrarVigencia Cierra la vigencia que se encuentre con el estado actual en la colección
 func CerrarVigencia(area string) (err error) {
 	if vigActual, _ := GetVigenciaActual(area); len(vigActual) != 0 {
 		var objVigencia map[string]interface{}
@@ -108,7 +108,7 @@ func consultarVigencia(vig models.Vigencia, areaFuncional string) (existe bool) 
 	return
 }
 
-//GetVigenciaByID obtiene y devuelve la vigencia con el id que se pasó por parametros.
+// GetVigenciaByID obtiene y devuelve la vigencia con el id que se pasó por parametros.
 func GetVigenciaById(id string, area string) (vigencia []interface{}, err error) {
 	pipeline := []bson.M{
 		bson.M{
@@ -141,7 +141,7 @@ func GetVigenciaActual(area string) (vigencia []interface{}, err error) {
 	return
 }
 
-//Retorna las todas las vigencias de todas las colecciones de la base de datos.
+// Retorna las todas las vigencias de todas las colecciones de la base de datos.
 func GetTodasVigencias() (arregloVigencias []interface{}, err error) {
 	//Machetazo momentanio, debo pensar en alguna forma de encontrar todos los códigos de los centros gestores para poder buscar en todas las colecciones.
 	var area = []string{"1", "2"}

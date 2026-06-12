@@ -91,7 +91,7 @@ func GetHijoRubro(id, ue string) map[string]interface{} {
 }
 
 /*
- Obtiene un nodo del arbol a partir de su id y su unidad ejecutora
+Obtiene un nodo del arbol a partir de su id y su unidad ejecutora
 */
 func GetNodo(id, ue string) map[string]interface{} {
 	session, _ := db.GetSession()
